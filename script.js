@@ -1,5 +1,5 @@
 /* fuse3D — conteúdo e interações.
-   Para atualizar o site, edite os arrays abaixo (serviços, projetos, depoimentos, FAQ)
+   Para atualizar o site, edite os arrays abaixo (serviços, projetos, FAQ)
    e o número de WhatsApp em WHATSAPP. */
 {
 const WHATSAPP = '5584996279475'; // DDI + DDD + número, só dígitos
@@ -60,13 +60,7 @@ const projects = [
   {t:'Chaveiros corporativos', c:'Brindes', img:G+'chaveiros', alt:'Render de dois chaveiros, azul e branco, com logotipo hexagonal em relevo e argola', d:'Lote de chaveiros com logotipo em relevo e duas cores para evento de empresa.', sp:{Material:'PLA bicolor',Técnica:'FDM',Lote:'200 unidades'}},
 ];
 
-/* Depoimentos de EXEMPLO — substitua pelos reais (nome, cargo/cidade e texto autorizados) */
-const testis = [
-  {n:'Cliente de engenharia', r:'Indústria — exemplo', q:'O protótipo chegou com encaixe perfeito já na segunda versão. Economizamos semanas antes de ir para o molde.'},
-  {n:'Cliente pessoa física', r:'Colecionador — exemplo', q:'As miniaturas em resina vieram com um nível de detalhe impressionante, bem embaladas e no prazo.'},
-  {n:'Cliente de arquitetura', r:'Escritório — exemplo', q:'A maquete ajudou muito a fechar o projeto com o cliente. Atendimento rápido e atencioso.'},
-  {n:'Cliente de eventos', r:'Agência — exemplo', q:'Os brindes personalizados fizeram sucesso. Ajudaram até a ajustar o logo para ficar bom em 3D.'},
-];
+
 
 const faqs = [
   {q:'Preciso ter o arquivo 3D?', a:'Não. Se você tiver o arquivo (STL, OBJ, 3MF ou STEP), imprimimos direto. Se não tiver, modelamos a partir de desenho, foto, medidas ou da peça original.'},
@@ -110,12 +104,7 @@ $('gallery').innerHTML = projects.map((p, i) => `
     <div class="meta"><span class="tag">${p.c}</span><h3>${p.t}</h3>${p.cred ? `<small class="credit">${esc(credText(p.cred))}</small>` : ''}</div>
   </button>`).join('');
 
-$('testis').innerHTML = testis.map(t => `
-  <figure class="testi">
-    <div class="stars" role="img" aria-label="5 de 5 estrelas">${icon('star').repeat(5)}</div>
-    <blockquote>“${t.q}”</blockquote>
-    <figcaption><span class="av">${t.n[0]}</span><span><b>${t.n}</b>${t.r}</span></figcaption>
-  </figure>`).join('');
+
 
 $('faqList').innerHTML = faqs.map((f, i) => `
   <details${i === 0 ? ' open' : ''}><summary>${f.q}${icon('chevron-down')}</summary><p>${f.a}</p></details>`).join('');
@@ -167,13 +156,6 @@ $('gallery').addEventListener('click', e => {
 });
 $('lbClose').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-
-/* Carrossel de depoimentos */
-const track = $('testis');
-const slide = dir => { const w = track.querySelector('.testi')?.offsetWidth || 300; track.scrollBy({left: dir * (w + 18), behavior: 'smooth'}); };
-$('prevT').addEventListener('click', () => slide(-1));
-$('nextT').addEventListener('click', () => slide(1));
-track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') slide(-1); if (e.key === 'ArrowRight') slide(1); });
 
 /* Formulário → WhatsApp */
 const form = $('quoteForm'), out = $('formOut');
