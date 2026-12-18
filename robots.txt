@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /planejamento.html
+
+Sitemap: https://fuse3d.com.br/sitemap.xml
